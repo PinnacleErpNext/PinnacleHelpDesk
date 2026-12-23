@@ -139,13 +139,13 @@ after_migrate = [
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+    "HD Ticket": {
+        "before_save": (
+            "pinnaclehelpdesk.events.ticket_routing.before_save"
+        )
+    }
+}
 
 # Scheduled Tasks
 # ---------------
