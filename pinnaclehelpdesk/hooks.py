@@ -10,7 +10,8 @@ app_license = "mit"
 
 # required_apps = []
 after_migrate = [
-    "pinnaclehelpdesk.overrides.scheduler.update_email_pull_frequency"
+    "pinnaclehelpdesk.overrides.scheduler.update_email_pull_frequency",
+    "pinnaclehelpdesk.setup.create_helpdesk_custom_fields"
 ]
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [

@@ -1,0 +1,84 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "field:issue_name",
+ "creation": "2026-12-24 16:25:06.518246",
+ "description": "Maps issue types to their respective Helpdesk teams for automatic ticket routing and efficient team-wise ticket management.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "issue_name",
+  "team",
+  "issue_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "issue_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Issue Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "team",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Team",
+   "options": "HD Team",
+   "reqd": 1
+  },
+  {
+   "fieldname": "issue_description",
+   "fieldtype": "Small Text",
+   "label": "Issue Description"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [
+  {
+   "link_doctype": "HD Ticket",
+   "link_fieldname": "issue"
+  }
+ ],
+ "modified": "2026-12-24 17:07:21.537969",
+ "modified_by": "Administrator",
+ "module": "Pinnacle Helpdesk",
+ "name": "HD Issue",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agent Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
