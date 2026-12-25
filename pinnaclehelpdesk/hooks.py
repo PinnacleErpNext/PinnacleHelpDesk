@@ -11,7 +11,7 @@ app_license = "mit"
 # required_apps = []
 after_migrate = [
     "pinnaclehelpdesk.overrides.scheduler.update_email_pull_frequency",
-    "pinnaclehelpdesk.setup.create_helpdesk_custom_fields"
+    "pinnaclehelpdesk.setup.create_helpdesk_custom_fields",
 ]
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -132,20 +132,18 @@ after_migrate = [
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+extend_doctype_class = {
+    "HD Ticket": [
+        "pinnaclehelpdesk.overrides.hd_ticket.HDTicketMixin"
+    ]
+}
 
 # Document Events
 # ---------------
 # Hook on document methods and events
 
 doc_events = {
-    "HD Ticket": {
-        "before_save": (
-            "pinnaclehelpdesk.events.ticket_routing.before_save"
-        )
-    }
+    "HD Ticket": {"before_save": ("pinnaclehelpdesk.events.ticket_routing.before_save")}
 }
 
 # Scheduled Tasks
@@ -244,4 +242,3 @@ doc_events = {
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-
