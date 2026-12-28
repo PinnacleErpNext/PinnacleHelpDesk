@@ -10,21 +10,14 @@ class PinnacleHelpdeskRenderer(TemplatePage):
     CUSTOM_CSS = "/assets/pinnaclehelpdesk/css/helpdesk_custom.css"
 
     CUSTOM_JS = "/assets/pinnaclehelpdesk/js/helpdesk_custom.js"
-    
-    BOTTLENECK_JS = (
-    "/assets/pinnaclehelpdesk/js/bottleneck_validation.js"
-    )
 
-    FOLLOW_UP_JS = (
-    "/assets/pinnaclehelpdesk/js/follow_up_notification.js"
-    )
-    
+    BOTTLENECK_JS = "/assets/pinnaclehelpdesk/js/bottleneck_validation.js"
+
+    FOLLOW_UP_JS = "/assets/pinnaclehelpdesk/js/follow_up_notification.js"
+
+    ISSUE_FILTER_JS = "/assets/pinnaclehelpdesk/js/issue_filter.js"
+
     def __init__(self, path, http_status_code=None):
-        """
-        Resolve Helpdesk SPA routes to the original
-        Helpdesk entry-point template.
-        """
-
         self.original_path = path
 
         normalized_path = path.strip("/")
@@ -45,11 +38,6 @@ class PinnacleHelpdeskRenderer(TemplatePage):
             )
 
     def can_render(self):
-        """
-        Handle only Helpdesk routes using the original
-        Helpdesk entry-point template.
-        """
-
         if not self.is_helpdesk_route:
             return False
 
@@ -62,11 +50,6 @@ class PinnacleHelpdeskRenderer(TemplatePage):
         )
 
     def render_template(self):
-        """
-        Preserve original Helpdesk rendering and inject
-        Pinnacle frontend assets into the HTML response.
-        """
-
         html = super().render_template()
 
         if "</head>" not in html:
@@ -79,20 +62,16 @@ class PinnacleHelpdeskRenderer(TemplatePage):
                 f'<link rel="stylesheet" ' f'href="{self.CUSTOM_CSS}">'
             )
 
-        if self.CUSTOM_JS not in html:
-            custom_assets.append(f"<script defer " f'src="{self.CUSTOM_JS}"></script>')
+        js_assets = [
+            self.CUSTOM_JS,
+            self.BOTTLENECK_JS,
+            self.FOLLOW_UP_JS,
+            self.ISSUE_FILTER_JS,
+        ]
 
-        if self.BOTTLENECK_JS not in html:
-            custom_assets.append(
-                f'<script defer '
-                f'src="{self.BOTTLENECK_JS}"></script>'
-            )
-
-        if self.FOLLOW_UP_JS not in html:
-            custom_assets.append(
-                f'<script defer '
-                f'src="{self.FOLLOW_UP_JS}"></script>'
-            )
+        for asset in js_assets:
+            if asset not in html:
+                custom_assets.append(f'<script defer src="{asset}"></script>')
 
         if not custom_assets:
             return html

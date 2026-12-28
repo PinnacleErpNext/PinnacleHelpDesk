@@ -39,7 +39,7 @@ page_renderer = ["pinnaclehelpdesk.frontend.renderer.PinnacleHelpdeskRenderer"]
 # include js, css files in header of web template
 # web_include_css = ["/assets/pinnaclehelpdesk/css/helpdesk_custom.css"]
 
-# web_include_js = ["/assets/pinnaclehelpdesk/js/helpdesk_custom.js"]
+web_include_js = ["/assets/pinnaclehelpdesk/js/issue_selector.js"]
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "pinnaclehelpdesk/public/scss/website"
@@ -52,7 +52,7 @@ page_renderer = ["pinnaclehelpdesk.frontend.renderer.PinnacleHelpdeskRenderer"]
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"HD Ticket": "public/js/issue_selector.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -155,9 +155,7 @@ doc_events = {
             "pinnaclehelpdesk.events.ticket_validation.validate",
             "pinnaclehelpdesk.events.follow_up.validate_follow_up",
         ],
-        "before_save": (
-            "pinnaclehelpdesk.events.ticket_routing.before_save"
-        ),
+        "before_save": ("pinnaclehelpdesk.events.ticket_routing.before_save"),
     },
 }
 # Scheduled Tasks
@@ -166,8 +164,7 @@ doc_events = {
 scheduler_events = {
     "cron": {
         "* * * * *": [
-            "pinnaclehelpdesk.tasks.follow_up_reminder"
-            ".process_due_follow_ups"
+            "pinnaclehelpdesk.tasks.follow_up_reminder" ".process_due_follow_ups"
         ]
     }
 }
