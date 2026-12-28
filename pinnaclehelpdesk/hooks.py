@@ -139,7 +139,10 @@ page_renderer = ["pinnaclehelpdesk.frontend.renderer.PinnacleHelpdeskRenderer"]
 # Override standard doctype classes
 
 extend_doctype_class = {
-    "HD Ticket": ["pinnaclehelpdesk.overrides.hd_ticket.HDTicketMixin"]
+    "HD Ticket": [
+        "pinnaclehelpdesk.overrides.hd_ticket.HDTicketMixin",
+        "pinnaclehelpdesk.overrides.ticket_list.HDTicketListMixin",
+    ]
 }
 
 # Document Events
