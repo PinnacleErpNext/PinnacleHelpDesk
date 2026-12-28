@@ -44,7 +44,7 @@
    "link_fieldname": "issue"
   }
  ],
- "modified": "2026-12-24 17:07:21.537969",
+ "modified": "2026-12-28 12:06:00.593797",
  "modified_by": "Administrator",
  "module": "Pinnacle Helpdesk",
  "name": "HD Issue",
@@ -74,6 +74,16 @@
    "role": "Agent Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Agent",
+   "select": 1,
+   "share": 1
   }
  ],
  "row_format": "Dynamic",

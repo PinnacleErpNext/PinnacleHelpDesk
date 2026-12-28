@@ -1,0 +1,117 @@
+/*
+ * Pinnacle Helpdesk frontend customizations.
+ *
+ * Hide the Tags row from the agent ticket sidebar.
+ */
+
+.pinnacle-hide-ticket-tags {
+    display: none !important;
+}
+
+/* Bottleneck character counter */
+
+.pinnacle-bottleneck-counter {
+    font-size: 11px;
+    line-height: 16px;
+    margin-top: 4px;
+    text-align: right;
+    color: #9ca3af;
+}
+
+/* Warning when approaching the character limit */
+
+.pinnacle-bottleneck-counter.pinnacle-counter-warning {
+    color: #d97706;
+}
+
+/* Character limit reached */
+
+.pinnacle-bottleneck-counter.pinnacle-counter-limit {
+    color: #ef4444;
+    font-weight: 500;
+}
+
+/* Follow-up notification permission button */
+
+#pinnacle-enable-follow-up-notifications {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999;
+
+    padding: 12px 18px;
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Follow-up fallback popup */
+
+.pinnacle-follow-up-popup {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+
+    z-index: 99999;
+
+    width: 360px;
+    max-width: calc(100vw - 48px);
+
+    background: white;
+    color: #111827;
+
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+
+    padding: 18px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.follow-up-ticket {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.follow-up-subject,
+.follow-up-time {
+    margin-top: 6px;
+    color: #6b7280;
+}
+
+.follow-up-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.follow-up-open,
+.follow-up-close {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.follow-up-open {
+    background: #2563eb;
+    color: white;
+}
+
+.follow-up-close {
+    background: #f3f4f6;
+    color: #374151;
+}

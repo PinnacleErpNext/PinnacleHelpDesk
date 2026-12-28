@@ -27,13 +27,19 @@ after_migrate = [
 # Includes in <head>
 # ------------------
 
+# Helpdesk Frontend Extensions
+# ----------------------------
+
+page_renderer = ["pinnaclehelpdesk.frontend.renderer.PinnacleHelpdeskRenderer"]
+
 # include js, css files in header of desk.html
 # app_include_css = "/assets/pinnaclehelpdesk/css/pinnaclehelpdesk.css"
 # app_include_js = "/assets/pinnaclehelpdesk/js/pinnaclehelpdesk.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/pinnaclehelpdesk/css/pinnaclehelpdesk.css"
-# web_include_js = "/assets/pinnaclehelpdesk/js/pinnaclehelpdesk.js"
+# web_include_css = ["/assets/pinnaclehelpdesk/css/helpdesk_custom.css"]
+
+# web_include_js = ["/assets/pinnaclehelpdesk/js/helpdesk_custom.js"]
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "pinnaclehelpdesk/public/scss/website"
@@ -133,9 +139,7 @@ after_migrate = [
 # Override standard doctype classes
 
 extend_doctype_class = {
-    "HD Ticket": [
-        "pinnaclehelpdesk.overrides.hd_ticket.HDTicketMixin"
-    ]
+    "HD Ticket": ["pinnaclehelpdesk.overrides.hd_ticket.HDTicketMixin"]
 }
 
 # Document Events
@@ -143,11 +147,27 @@ extend_doctype_class = {
 # Hook on document methods and events
 
 doc_events = {
-    "HD Ticket": {"before_save": ("pinnaclehelpdesk.events.ticket_routing.before_save")}
+    "HD Ticket": {
+        "validate": [
+            "pinnaclehelpdesk.events.ticket_validation.validate",
+            "pinnaclehelpdesk.events.follow_up.validate_follow_up",
+        ],
+        "before_save": (
+            "pinnaclehelpdesk.events.ticket_routing.before_save"
+        ),
+    },
 }
-
 # Scheduled Tasks
 # ---------------
+
+scheduler_events = {
+    "cron": {
+        "* * * * *": [
+            "pinnaclehelpdesk.tasks.follow_up_reminder"
+            ".process_due_follow_ups"
+        ]
+    }
+}
 
 # scheduler_events = {
 # 	"all": [

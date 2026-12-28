@@ -24,7 +24,39 @@ def create_helpdesk_custom_fields():
                     "Select the issue to route the ticket "
                     "to the appropriate support team."
                 ),
-            }
+            },
+            {
+                "fieldname": "bottleneck",
+                "label": "Bottleneck",
+                "fieldtype": "Small Text",
+                "insert_after": "issue",
+                "reqd": 0,
+                "read_only": 0,
+                "in_list_view": 0,
+                "description": "Maximum 120 words.",
+            },
+            {
+                "fieldname": "next_follow_up",
+                "label": "Next Follow Up",
+                "fieldtype": "Datetime",
+                "insert_after": "bottleneck",
+                "reqd": 0,
+                "hidden": 0,
+                "read_only": 0,
+                "in_list_view": 0,
+                "in_standard_filter": 1,
+                "description": "Schedule the next follow-up reminder.",
+            },
+            {
+                "fieldname": "last_follow_up_notified",
+                "label": "Last Follow Up Notified",
+                "fieldtype": "Datetime",
+                "insert_after": "next_follow_up",
+                "hidden": 1,
+                "read_only": 1,
+                "no_copy": 1,
+                "print_hide": 1,
+            },
         ]
     }
 
