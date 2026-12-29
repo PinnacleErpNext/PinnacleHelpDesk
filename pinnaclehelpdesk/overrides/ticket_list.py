@@ -8,9 +8,7 @@ class HDTicketListMixin:
         """
 
         # Get the original Helpdesk list configuration.
-        data = super().default_list_data(
-            show_customer_portal_fields
-        )
+        data = super().default_list_data(show_customer_portal_fields)
 
         # Do not modify the customer portal columns.
         if show_customer_portal_fields:
@@ -65,13 +63,16 @@ class HDTicketListMixin:
                 "key": "next_follow_up",
                 "width": "12rem",
             },
+            {
+                "label": "Follow Up Count",
+                "type": "Int",
+                "key": "follow_up_count",
+                "width": "10rem",
+            },
         ]
 
         # Prevent duplicate columns.
-        existing_keys = {
-            column.get("key")
-            for column in columns
-        }
+        existing_keys = {column.get("key") for column in columns}
 
         for column in custom_columns:
             if column["key"] not in existing_keys:
@@ -87,6 +88,7 @@ class HDTicketListMixin:
             "issue",
             "bottleneck",
             "next_follow_up",
+            "follow_up_count",
             "_assign",
             "customer",
             "response_by",
@@ -94,23 +96,14 @@ class HDTicketListMixin:
             "creation",
         ]
 
-        column_map = {
-            column["key"]: column
-            for column in columns
-        }
+        column_map = {column["key"]: column for column in columns}
 
-        ordered_columns = [
-            column_map[key]
-            for key in column_order
-            if key in column_map
-        ]
+        ordered_columns = [column_map[key] for key in column_order if key in column_map]
 
         # Preserve any additional columns introduced
         # by future Helpdesk versions.
         ordered_columns.extend(
-            column
-            for column in columns
-            if column["key"] not in column_order
+            column for column in columns if column["key"] not in column_order
         )
 
         data["columns"] = ordered_columns

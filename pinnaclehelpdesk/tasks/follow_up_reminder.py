@@ -1,12 +1,12 @@
 import frappe
 
 from frappe.utils import (
+    cint,
     get_datetime,
     now_datetime,
     format_datetime,
     get_url,
 )
-
 
 EVENT_NAME = "pinnacle_follow_up_reminder"
 
@@ -53,11 +53,8 @@ def process_due_follow_ups():
 
 
 def process_ticket_reminder(ticket_name):
-    """
-    Lock and recheck the ticket before generating
-    the reminder to reduce duplicate processing.
-    """
 
+    # Lock the ticket to prevent duplicate processing.
     rows = frappe.db.sql(
         """
         SELECT
@@ -65,12 +62,15 @@ def process_ticket_reminder(ticket_name):
             subject,
             status,
             next_follow_up,
-            last_follow_up_notified
+            last_follow_up_notified,
+            follow_up_count
         FROM `tabHD Ticket`
         WHERE name = %(ticket)s
         FOR UPDATE
         """,
-        {"ticket": ticket_name},
+        {
+            "ticket": ticket_name,
+        },
         as_dict=True,
     )
 
@@ -79,43 +79,54 @@ def process_ticket_reminder(ticket_name):
 
     ticket = rows[0]
 
+    # Skip tickets without a scheduled follow-up.
     if not ticket.next_follow_up:
         return
 
+    # Skip resolved or closed tickets.
     if ticket.status in ("Closed", "Resolved"):
         return
 
     follow_up = get_datetime(ticket.next_follow_up)
 
+    # Skip follow-ups that are not due yet.
     if follow_up > now_datetime():
         return
 
+    # Prevent duplicate reminders and duplicate counting.
     if ticket.last_follow_up_notified:
-        if (
-            get_datetime(ticket.last_follow_up_notified)
-            == follow_up
-        ):
+
+        last_notified = get_datetime(
+            ticket.last_follow_up_notified
+        )
+
+        if last_notified == follow_up:
             return
 
+    # Get assigned agents.
     recipients = get_assigned_agent_users(ticket.name)
 
     if not recipients:
-        # Leave pending so it can be processed
-        # after an agent is assigned.
         return
 
+    # Send reminder to assigned agents.
     for user in recipients:
 
         send_follow_up_email(ticket, user)
 
         publish_follow_up_notification(ticket, user)
 
-    # Mark this scheduled occurrence as processed.
+    # Increment only once per successfully processed
+    # follow-up, regardless of the number of agents.
     frappe.db.set_value(
         "HD Ticket",
         ticket.name,
-        "last_follow_up_notified",
-        follow_up,
+        {
+            "last_follow_up_notified": follow_up,
+            "follow_up_count": cint(
+                ticket.follow_up_count
+            ) + 1,
+        },
         update_modified=False,
     )
 
@@ -183,19 +194,18 @@ def send_follow_up_email(ticket, user):
     )
 
     if not email:
-        frappe.throw(
-            f"No email address configured for user {user}"
+        frappe.throw(f"No email address configured for user {user}")
+
+    agent_name = (
+        frappe.db.get_value(
+            "User",
+            user,
+            "full_name",
         )
-
-    agent_name = frappe.db.get_value(
-        "User",
-        user,
-        "full_name",
-    ) or user
-
-    ticket_url = get_url(
-        f"/helpdesk/tickets/{ticket.name}"
+        or user
     )
+
+    ticket_url = get_url(f"/helpdesk/tickets/{ticket.name}")
 
     message = frappe.render_template(
         """
@@ -251,9 +261,7 @@ def send_follow_up_email(ticket, user):
             "agent_name": agent_name,
             "ticket_name": ticket.name,
             "subject": ticket.subject or "",
-            "follow_up": format_datetime(
-                ticket.next_follow_up
-            ),
+            "follow_up": format_datetime(ticket.next_follow_up),
             "ticket_url": ticket_url,
         },
     )
@@ -280,12 +288,8 @@ def publish_follow_up_notification(ticket, user):
             "ticket": ticket.name,
             "subject": ticket.subject or "",
             "follow_up": str(ticket.next_follow_up),
-            "formatted_follow_up": format_datetime(
-                ticket.next_follow_up
-            ),
-            "notification_id": (
-                f"{ticket.name}-{ticket.next_follow_up}"
-            ),
+            "formatted_follow_up": format_datetime(ticket.next_follow_up),
+            "notification_id": (f"{ticket.name}-{ticket.next_follow_up}"),
         },
         user=user,
         after_commit=True,

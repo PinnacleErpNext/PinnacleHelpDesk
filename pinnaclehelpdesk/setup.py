@@ -57,6 +57,17 @@ def create_helpdesk_custom_fields():
                 "no_copy": 1,
                 "print_hide": 1,
             },
+            {
+                "fieldname": "follow_up_count",
+                "label": "Follow Up Count",
+                "fieldtype": "Int",
+                "insert_after": "next_follow_up",
+                "default": "0",
+                "read_only": 1,
+                "no_copy": 1,
+                "in_list_view": 1,
+                "in_standard_filter": 1,
+            },
         ]
     }
 
