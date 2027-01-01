@@ -1,0 +1,224 @@
+{
+  "actions": [],
+  "allow_bulk_edit": 0,
+  "allow_rename": 0,
+  "autoname": "format:MAIL-{#####}",
+  "creation": "2026-12-30 17:35:05.749253",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "email_details_section",
+    "status",
+    "email_account",
+    "sender",
+    "column_break_email_details",
+    "sent_by",
+    "queued_on",
+    "sent_on",
+    "recipient_details_section",
+    "recipients",
+    "cc",
+    "bcc",
+    "message_details_section",
+    "email_template",
+    "subject",
+    "content",
+    "delivery_details_section",
+    "email_queue",
+    "error_message"
+  ],
+  "fields": [
+    {
+      "fieldname": "email_details_section",
+      "fieldtype": "Section Break",
+      "label": "Email Details"
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Draft\nQueued\nSent\nFailed",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "search_index": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "email_account",
+      "fieldtype": "Link",
+      "label": "Email Account",
+      "options": "Email Account",
+      "read_only": 1,
+      "no_copy": 1,
+      "description": "Outgoing email account used for sending this email."
+    },
+    {
+      "fieldname": "sender",
+      "fieldtype": "Link",
+      "label": "From",
+      "options": "Email Account",
+      "no_copy": 1
+    },
+    {
+      "fieldname": "column_break_email_details",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "sent_by",
+      "fieldtype": "Link",
+      "label": "Sent By",
+      "options": "User",
+      "read_only": 1,
+      "in_standard_filter": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "queued_on",
+      "fieldtype": "Datetime",
+      "label": "Queued On",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "sent_on",
+      "fieldtype": "Datetime",
+      "label": "Sent On",
+      "read_only": 1,
+      "in_list_view": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "recipient_details_section",
+      "fieldtype": "Section Break",
+      "label": "Recipients"
+    },
+    {
+      "fieldname": "recipients",
+      "fieldtype": "Small Text",
+      "label": "To",
+      "in_list_view": 1,
+      "description": "Enter multiple email addresses separated by commas."
+    },
+    {
+      "fieldname": "cc",
+      "fieldtype": "Small Text",
+      "label": "CC",
+      "description": "Enter multiple email addresses separated by commas."
+    },
+    {
+      "fieldname": "bcc",
+      "fieldtype": "Small Text",
+      "label": "BCC",
+      "description": "Enter multiple email addresses separated by commas."
+    },
+    {
+      "fieldname": "message_details_section",
+      "fieldtype": "Section Break",
+      "label": "Message"
+    },
+    {
+      "fieldname": "email_template",
+      "fieldtype": "Link",
+      "label": "Email Template",
+      "options": "Email Template"
+    },
+    {
+      "fieldname": "subject",
+      "fieldtype": "Data",
+      "label": "Subject",
+      "in_list_view": 1,
+      "in_global_search": 1
+    },
+    {
+      "fieldname": "content",
+      "fieldtype": "Text Editor",
+      "label": "Message"
+    },
+    {
+      "fieldname": "delivery_details_section",
+      "fieldtype": "Section Break",
+      "label": "Delivery Details",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "email_queue",
+      "fieldtype": "Link",
+      "label": "Email Queue",
+      "options": "Email Queue",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "error_message",
+      "fieldtype": "Long Text",
+      "label": "Error Message",
+      "read_only": 1,
+      "no_copy": 1
+    }
+  ],
+  "grid_page_length": 50,
+  "index_web_pages_for_search": 0,
+  "link_display_mode": "Search",
+  "links": [],
+  "modified": "2026-12-31 12:48:00.000000",
+  "modified_by": "Administrator",
+  "module": "Pinnacle Helpdesk",
+  "name": "Pinnacle HD Email",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "write": 1,
+      "if_owner": 1,
+      "role": "Agent"
+    },
+    {
+      "create": 1,
+      "delete": 1,
+      "read": 1,
+      "write": 1,
+      "if_owner": 1,
+      "role": "Agent Manager"
+    }
+  ],
+  "row_format": "Dynamic",
+  "rows_threshold_for_grid_search": 20,
+  "search_fields": "subject,sender",
+  "show_title_field_in_link": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [
+    {
+      "title": "Draft",
+      "color": "Gray"
+    },
+    {
+      "title": "Queued",
+      "color": "Orange"
+    },
+    {
+      "title": "Sent",
+      "color": "Green"
+    },
+    {
+      "title": "Failed",
+      "color": "Red"
+    }
+  ],
+  "title_field": "subject",
+  "track_changes": 1
+}

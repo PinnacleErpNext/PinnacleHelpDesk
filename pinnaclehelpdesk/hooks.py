@@ -11,7 +11,8 @@ app_license = "mit"
 # required_apps = []
 after_migrate = [
     "pinnaclehelpdesk.overrides.scheduler.update_email_pull_frequency",
-    "pinnaclehelpdesk.setup.create_helpdesk_custom_fields",
+    "pinnaclehelpdesk.setup.setup.after_migrate",
+    "pinnaclehelpdesk.setup.ticket_views.setup_ticket_views",
 ]
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -168,6 +169,10 @@ scheduler_events = {
         ]
     }
 }
+
+scheduler_events.setdefault("cron", {}).setdefault("* * * * *", []).append(
+    "pinnaclehelpdesk.tasks.email_status.sync_email_status"
+)
 
 # scheduler_events = {
 # 	"all": [

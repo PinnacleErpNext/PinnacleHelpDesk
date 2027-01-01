@@ -17,6 +17,9 @@ class PinnacleHelpdeskRenderer(TemplatePage):
 
     ISSUE_FILTER_JS = "/assets/pinnaclehelpdesk/js/issue_filter.js"
 
+    MAILBOX_JS = "/assets/pinnaclehelpdesk/js/mailbox.js"
+    MAILBOX_CSS = "/assets/pinnaclehelpdesk/css/mailbox.css"
+
     def __init__(self, path, http_status_code=None):
         self.original_path = path
 
@@ -62,11 +65,15 @@ class PinnacleHelpdeskRenderer(TemplatePage):
                 f'<link rel="stylesheet" ' f'href="{self.CUSTOM_CSS}">'
             )
 
+        if self.MAILBOX_CSS not in html:
+            custom_assets.append(f'<link rel="stylesheet" href="{self.MAILBOX_CSS}">')
+
         js_assets = [
             self.CUSTOM_JS,
             self.BOTTLENECK_JS,
             self.FOLLOW_UP_JS,
             self.ISSUE_FILTER_JS,
+            self.MAILBOX_JS,
         ]
 
         for asset in js_assets:

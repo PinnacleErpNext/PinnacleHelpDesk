@@ -21,6 +21,9 @@ class HDTicketListMixin:
             "ticket_type",
             "agent_group",
             "contact",
+            "customer",
+            "response_by",
+            "feedback_rating",
         }
 
         # Preserve all remaining standard columns.
@@ -90,9 +93,6 @@ class HDTicketListMixin:
             "next_follow_up",
             "follow_up_count",
             "_assign",
-            "customer",
-            "response_by",
-            "feedback_rating",
             "creation",
         ]
 

@@ -1,0 +1,179 @@
+#phd-mail-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  color: inherit;
+}
+#phd-mail-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#phd-mail-menu button:hover {
+  background: var(--surface-gray-3, #8882);
+}
+.phd-mail-panel,
+.phd-mail-dialog {
+  color: var(--ink-gray-9, #202124);
+  background: var(--surface-base, #fff);
+  font: inherit;
+  box-sizing: border-box;
+}
+.dark .phd-mail-panel,
+.dark .phd-mail-dialog,
+[data-theme="dark"] .phd-mail-panel,
+[data-theme="dark"] .phd-mail-dialog {
+  background: var(--surface-base, #181818);
+  color: var(--ink-gray-9, #eee);
+}
+.phd-mail-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 220px;
+  z-index: 40;
+  overflow: auto;
+  padding: 16px 20px;
+}
+.phd-mail-header,
+.phd-mail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+.phd-mail-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 auto 0 0;
+}
+.phd-mail-body {
+  padding-top: 16px;
+  white-space: pre-wrap;
+}
+.phd-mail-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+}
+.phd-mail-panel th,
+.phd-mail-panel td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--outline-gray-2, #8884);
+  overflow-wrap: anywhere;
+}
+.phd-mail-panel button,
+.phd-mail-dialog button {
+  padding: 6px 12px;
+  border: 1px solid var(--outline-gray-2, #8885);
+  border-radius: 6px;
+  background: var(--surface-gray-2, #8882);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.phd-mail-panel button:disabled,
+.phd-mail-dialog button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.phd-mail-panel .phd-mail-link {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  text-decoration: underline;
+}
+.phd-mail-dialog {
+  margin: auto;
+  width: min(760px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--outline-gray-2, #8885);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 15px 60px #0005;
+}
+.phd-mail-dialog::backdrop {
+  background: #0008;
+}
+.phd-mail-form {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0;
+}
+.phd-mail-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.phd-mail-form input,
+.phd-mail-form textarea,
+.phd-mail-form select {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--outline-gray-2, #8886);
+  border-radius: 6px;
+  background: var(--surface-gray-1, #8881);
+  color: inherit;
+  padding: 9px;
+  font: inherit;
+}
+.phd-mail-form textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+.phd-mail-actions {
+  justify-content: flex-end;
+}
+.phd-mail-notice {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.phd-mail-dialog .phd-mail-primary {
+  background: #2563eb;
+  color: white;
+}
+.phd-mail-confirm {
+  width: min(440px, 94vw);
+}
+
+.phd-mail-files {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.phd-mail-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px;
+  border-bottom: 1px solid var(--outline-gray-2, #8884);
+}
+.phd-mail-file-row a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+.phd-mail-file-row button {
+  flex-shrink: 0;
+}
